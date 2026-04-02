@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gravedad Cero: El Peso del Ser</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- 3D ENGINE BACKGROUND -->
+    <div id="canvas-container"></div>
+    
+    <!-- MAIN MENU LAYER -->
+    <div id="ui-layer">
+        <header>
+            <h1 class="metallic-text">GRAVEDAD CERO: EL PESO DEL SER</h1>
+        </header>
+        <div class="panels-container">
+            <div class="holo-panel" data-level="1">
+                <div class="holo-content">
+                    <h2>EL PESO DEL EGO</h2>
+                    <p class="subtitle">Rompecabezas Dédalo</p>
+                    <p class="desc">Tus distracciones bloquean el paso. Ordena matemáticamente tus 15 barreras de pensamiento para encontrar la salida.</p>
+                </div>
+            </div>
+            
+            <div class="holo-panel" data-level="2" style="animation-delay: 0.2s;">
+                <div class="holo-content">
+                    <h2>ÓRBITAS SINCRONIZADAS</h2>
+                    <p class="subtitle">Decodificador Lógico</p>
+                    <p class="desc">Adivina las 4 frecuencias (colores) exactas del rival mediante la pura deducción analítica. Tienes 8 intentos.</p>
+                </div>
+            </div>
+            
+            <div class="holo-panel" data-level="3" style="animation-delay: 0.4s;">
+                <div class="holo-content">
+                    <h2>EL NÚCLEO ESTABLE</h2>
+                    <p class="subtitle">Equilibrio Jerárquico</p>
+                    <p class="desc">Estabiliza el motor moviendo los 4 escudos energéticos entre los reactores. Un rol pesado jamás podrá pisar a uno ligero.</p>
+                </div>
+            </div>
+            
+            <div class="holo-panel" data-level="4" style="animation-delay: 0.6s;">
+                <div class="holo-content">
+                    <h2>GUERRA DE HEMISFERIOS</h2>
+                    <p class="subtitle">Hegemonía Estratégica</p>
+                    <p class="desc">Domina el tablero 8x8 flanqueando la ideología del enemigo. Piensa cada jugada contra la IA de la facción radical.</p>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p class="pulse-text">HAZ CLIC EN CUALQUIER PANEL PARA INICIAR LA SIMULACIÓN COGNITIVA</p>
+        </footer>
+    </div>
+
+    <!-- GAME UI & PUZZLES OVERLAY -->
+    <div id="game-ui" class="hidden">
+        <div id="hud-top-right">
+            <button id="btn-menu" class="btn-neon-small">ABANDONAR SIMULACIÓN</button>
+        </div>
+        
+        <div id="puzzle-container">
+            <!-- P1: 15-slider -->
+            <div id="p1-container" class="hidden">
+                <h2 class="glow-cyan" style="margin-top:0;">EL PESO DEL EGO</h2>
+                <p>Ordena los bloques del 1 al 15 para restaurar tus rutinas mentales.</p>
+                <div id="p1-board" class="p1-board"></div>
+            </div>
+
+            <!-- P2: Mastermind -->
+            <div id="p2-container" class="hidden">
+                <h2 class="glow-cyan" style="margin-top:0;">DECODIFICADOR DE EMPATÍA</h2>
+                <p>Encuentra el código de 4 colores. [Clave brillante = Color y Posición correcta | Clave plana = Solo color correcto]</p>
+                <div class="p2-layout">
+                    <div id="p2-history"></div>
+                    <div id="p2-input-area">
+                        <div class="p2-row" id="p2-current-row">
+                            <div class="p2-hole current" data-idx="0"></div><div class="p2-hole current" data-idx="1"></div><div class="p2-hole current" data-idx="2"></div><div class="p2-hole current" data-idx="3"></div>
+                        </div>
+                        <div class="p2-colors">
+                            <div class="p2-color-picker" data-col="0" style="background:#ff3366"></div>
+                            <div class="p2-color-picker" data-col="1" style="background:#00f3ff"></div>
+                            <div class="p2-color-picker" data-col="2" style="background:#b026ff"></div>
+                            <div class="p2-color-picker" data-col="3" style="background:#00ff55"></div>
+                            <div class="p2-color-picker" data-col="4" style="background:#ffff00"></div>
+                            <div class="p2-color-picker" data-col="5" style="background:#ffaa00"></div>
+                        </div>
+                        <button id="btn-p2-submit" class="btn-neon-small">ENVIAR SECUENCIA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P3: Hanoi -->
+            <div id="p3-container" class="hidden">
+                <h2 class="glow-cyan" style="margin-top:0;">SISTEMA NÚCLEO (HANÓI)</h2>
+                <p>Mueve todos los escudos al Tercer Reactor para sincronizarlos.</p>
+                <div class="p3-board">
+                    <div class="p3-peg-container"><div class="p3-peg" id="peg-0" data-peg="0"></div></div>
+                    <div class="p3-peg-container"><div class="p3-peg" id="peg-1" data-peg="1"></div></div>
+                    <div class="p3-peg-container"><div class="p3-peg" id="peg-2" data-peg="2"></div></div>
+                </div>
+                <p id="p3-moves">Movimientos: 0</p>
+            </div>
+
+            <!-- P4: Reversi -->
+            <div id="p4-container" class="hidden">
+                <h2 class="glow-cyan" style="margin-top:0;">HEGEMONÍA FRONTERIZA</h2>
+                <p>Flanquea las unidades enemigas. Tú (Azul) vs IA (Púrpura).</p>
+                <div id="p4-scoreboard">Tú: 2 | IA: 2</div>
+                <div id="p4-board" class="p4-board"></div>
+            </div>
+            
+            <div id="system-alert" class="hidden">Mensaje</div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
